@@ -45,4 +45,6 @@ https://itsadarshpal.github.io/ResumeCraft/
 
 <img width="1876" height="901" alt="image" src="https://github.com/user-attachments/assets/57fbd6e4-1f92-4e5d-aafd-dd76b11ae3f3" />
 
+## Author
 
+- Adarsh Pal
