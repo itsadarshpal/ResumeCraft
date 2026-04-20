@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="Choose from professionally designed resume templates. Each template is fully customizable and ATS-friendly.">
+    <meta name="theme-color" content="#0F172A">
+    
+    <title>Templates - ResumeCraft</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0F172A;
+            --primary-mid: #1E293B;
+            --accent-teal: #0D9488;
+            --accent-gold: #CA8A04;
+            --accent-coral: #E0524B;
+            --accent-blue: #3B82F6;
+            --accent-purple: #8B5CF6;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --text-light: #94A3B8;
+            --border-light: #E2E8F0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --gradient-hero: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0D2A2A 100%);
+            --gradient-cta: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+            
+            /* Dynamic spacing */
+            --container-padding: clamp(1rem, 5vw, 2rem);
+            --card-padding: clamp(1rem, 3vw, 1.5rem);
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER / NAVIGATION ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0.75rem 0;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            width: 100%;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent-teal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 3vw, 2.5rem);
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-teal) !important;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-teal);
+            border-radius: 2px;
+        }
+
+        .nav-links .btn {
+            color: #FFFFFF;
+        }
+
+        .nav-links a.btn.active::after {
+            display: none;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .nav-links .btn:hover {
+            color: #0F172A;
+        }
+
+        .btn-primary {
+            background: var(--gradient-cta);
+            color: white;
+            box-shadow: var(--shadow-md), 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl), 0 8px 20px rgba(13, 148, 136, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.2s;
+        }
+
+        .mobile-menu-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 0rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: clamp(0.9375rem, 2.5vw, 1.125rem);
+        }
+
+        /* ===== FILTER TABS ===== */
+        .template-filters {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem clamp(1rem, 3vw, 1.25rem);
+            background: white;
+            border: 1.5px solid var(--border-light);
+            border-radius: 100px;
+            font-weight: 500;
+            font-size: clamp(0.8125rem, 2.5vw, 0.875rem);
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-muted);
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .filter-btn:active {
+            transform: scale(0.95);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-teal);
+            color: white;
+            border-color: var(--accent-teal);
+        }
+
+        /* ===== TEMPLATES GRID ===== */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+            gap: clamp(1.25rem, 3vw, 2rem);
+        }
+
+        .template-card {
+            background: white;
+            border-radius: clamp(14px, 2.5vw, 16px);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .template-card:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) {
+            .template-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-xl);
+                border-color: var(--accent-teal);
+            }
+        }
+
+        .template-preview {
+            height: clamp(320px, 50vw, 380px);
+            padding: clamp(1rem, 3vw, 1.5rem);
+            background: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .template-info {
+            padding: clamp(1rem, 2.5vw, 1.5rem);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .template-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--accent-teal);
+            border-radius: 100px;
+            font-size: clamp(0.6875rem, 2vw, 0.75rem);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .template-info h3 {
+            font-size: clamp(1rem, 3vw, 1.125rem);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .template-info p {
+            color: var(--text-muted);
+            font-size: clamp(0.8125rem, 2.5vw, 0.875rem);
+            margin-bottom: 1rem;
+        }
+
+        .use-template-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            background: var(--gradient-cta);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: clamp(0.8125rem, 2.5vw, 0.875rem);
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .use-template-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (hover: hover) {
+            .use-template-btn:hover {
+                background: #0F766E;
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-md);
+            }
+        }
+
+        /* ===== TEMPLATE PREVIEW STYLES ===== */
+        .preview-classic {
+            font-family: var(--font-primary);
+        }
+
+        .preview-classic .name {
+            font-size: clamp(20px, 4vw, 24px);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .preview-classic .title {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: clamp(12px, 3vw, 14px);
+            margin-bottom: 16px;
+        }
+
+        .preview-classic .section-title {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: clamp(12px, 3vw, 14px);
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 4px;
+            margin: 16px 0 8px;
+        }
+
+        .preview-modern {
+            display: flex;
+            gap: clamp(12px, 3vw, 20px);
+            font-family: var(--font-primary);
+            height: 100%;
+        }
+
+        .preview-modern .sidebar {
+            width: 35%;
+            background: #F1F5F9;
+            padding: clamp(12px, 3vw, 16px);
+            border-radius: 8px;
+        }
+
+        .preview-modern .main {
+            width: 65%;
+        }
+
+        .preview-modern .name {
+            font-size: clamp(18px, 4vw, 22px);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .preview-modern .section-title {
+            font-weight: 600;
+            font-size: clamp(11px, 2.5vw, 13px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-teal);
+            margin: 16px 0 8px;
+        }
+
+        .preview-creative .header {
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 3vw, 16px);
+            margin-bottom: 20px;
+        }
+
+        .preview-creative .avatar {
+            width: clamp(50px, 10vw, 60px);
+            height: clamp(50px, 10vw, 60px);
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-gold));
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .preview-creative .name {
+            font-size: clamp(18px, 4vw, 22px);
+            font-weight: 700;
+        }
+
+        .preview-creative .section-title {
+            font-weight: 600;
+            font-size: clamp(12px, 3vw, 14px);
+            border-left: 4px solid var(--accent-teal);
+            padding-left: 12px;
+            margin: 16px 0 8px;
+        }
+
+        .preview-executive {
+            text-align: center;
+        }
+
+        .preview-executive .name {
+            font-size: clamp(22px, 5vw, 28px);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .preview-executive .title {
+            font-size: clamp(14px, 3vw, 16px);
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .preview-executive .section-title {
+            font-weight: 600;
+            font-size: clamp(11px, 2.5vw, 12px);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 20px 0 10px;
+        }
+
+        .preview-minimal {
+            font-family: var(--font-primary);
+        }
+
+        .preview-minimal .name {
+            font-size: clamp(22px, 5vw, 28px);
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        .preview-minimal .section-title {
+            font-weight: 500;
+            font-size: clamp(12px, 3vw, 14px);
+            margin: 20px 0 8px;
+        }
+
+        /* Preview Lines */
+        .preview-line {
+            height: clamp(3px, 1vw, 4px);
+            background: var(--border-light);
+            border-radius: 2px;
+            margin-bottom: 6px;
+        }
+
+        .preview-line.dark {
+            background: var(--text-dark);
+        }
+
+        .preview-line.teal {
+            background: var(--accent-teal);
+        }
+
+        .preview-line.short {
+            width: 70%;
+        }
+
+        .preview-line.medium {
+            width: 85%;
+        }
+
+        /* Skill Tags */
+        .skill-tag {
+            background: #E2E8F0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: clamp(8px, 2.5vw, 10px);
+            display: inline-block;
+            margin: 2px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+            font-size: 0.9375rem;
+        }
+
+        .footer-links h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.5rem 0;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: calc(56px + 0.5rem);
+                left: 1rem;
+                right: 1rem;
+                background: white;
+                padding: 1.5rem;
+                flex-direction: column;
+                gap: 1.25rem;
+                box-shadow: var(--shadow-xl);
+                border-radius: 16px;
+                border: 1px solid var(--border-light);
+                width: auto;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 0.75rem;
+                font-size: 1.125rem;
+            }
+
+            .nav-links a.btn {
+                margin-top: 0.5rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .template-filters {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+                margin: 0 -0.5rem 1.5rem;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+
+            .template-filters::-webkit-scrollbar {
+                display: none;
+            }
+
+            .filter-btn {
+                flex-shrink: 0;
+            }
+
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .template-preview {
+                height: 350px;
+            }
+
+            .preview-modern {
+                flex-direction: column;
+            }
+
+            .preview-modern .sidebar,
+            .preview-modern .main {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --container-padding: 0.875rem;
+            }
+
+            .navbar {
+                padding: 0.375rem 0;
+            }
+
+            .logo span {
+                font-size: 1.25rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .template-preview {
+                height: 300px;
+                padding: 1rem;
+            }
+
+            .use-template-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Landscape mode optimization */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .template-preview {
+                height: 250px;
+            }
+
+            .preview-modern {
+                flex-direction: row;
+            }
+
+            .preview-modern .sidebar {
+                width: 40%;
+            }
+
+            .preview-modern .main {
+                width: 60%;
+            }
+        }
+
+        /* Safe area insets */
+        @supports (padding: max(0px)) {
+            .navbar {
+                padding-left: max(0px, env(safe-area-inset-left));
+                padding-right: max(0px, env(safe-area-inset-right));
+            }
+
+            .container {
+                padding-left: max(1rem, env(safe-area-inset-left));
+                padding-right: max(1rem, env(safe-area-inset-right));
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .template-card {
+            animation: fadeIn 0.4s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-file-alt"></i>
+                <span>ResumeCraft</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="templates.html" class="active">Templates</a>
+                <a href="atsscore.html">ATS Score</a>
+                <a href="builder.html" class="btn btn-primary">Start Building</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Resume Templates</h1>
+            <p>Choose from professionally designed templates. Each template is fully customizable and ATS-friendly.</p>
+        </div>
+
+        <div class="template-filters">
+            <button class="filter-btn active" data-filter="all">All Templates</button>
+            <button class="filter-btn" data-filter="professional">Professional</button>
+            <button class="filter-btn" data-filter="modern">Modern</button>
+            <button class="filter-btn" data-filter="creative">Creative</button>
+            <button class="filter-btn" data-filter="executive">Executive</button>
+        </div>
+
+        <div class="templates-grid" id="templatesGrid">
+            <!-- Template cards will be generated here -->
+        </div>
+    </div>
+
+        <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" style="color: white;">
+                        <i class="fas fa-file-alt"></i>
+                        <span>ResumeCraft</span>
+                    </a>
+                    <p>Create professional, ATS-friendly resumes that help you land your dream job.</p>
+                </div>
+                <div class="footer-links">
+                    <h5>Product</h5>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#templates">Templates</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="resume-examples.html">Resume Examples</a></li>
+                        <li><a href="career-tips.html">Career Tips</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // Template data
+            const templates = [
+                {
+                    id: 'classic',
+                    name: 'Classic Professional',
+                    category: 'professional',
+                    badge: 'Most Popular',
+                    description: 'Traditional layout ideal for corporate and professional roles.',
+                    previewType: 'classic'
+                },
+                {
+                    id: 'modern',
+                    name: 'Modern Minimal',
+                    category: 'modern',
+                    badge: 'Trending',
+                    description: 'Clean two-column design with accent colors.',
+                    previewType: 'modern'
+                },
+                {
+                    id: 'creative',
+                    name: 'Creative Edge',
+                    category: 'creative',
+                    badge: 'Creative',
+                    description: 'Bold design for designers and creative professionals.',
+                    previewType: 'creative'
+                },
+                {
+                    id: 'executive',
+                    name: 'Executive Suite',
+                    category: 'executive',
+                    badge: 'Premium',
+                    description: 'Elegant layout for senior executives and leadership roles.',
+                    previewType: 'executive'
+                },
+                {
+                    id: 'minimal',
+                    name: 'Minimal Clean',
+                    category: 'professional',
+                    badge: 'ATS Friendly',
+                    description: 'Ultra-clean design optimized for applicant tracking systems.',
+                    previewType: 'minimal'
+                },
+                {
+                    id: 'split',
+                    name: 'Split Column',
+                    category: 'modern',
+                    badge: 'New',
+                    description: 'Contemporary split layout with skills sidebar.',
+                    previewType: 'modern'
+                }
+            ];
+
+            // ========================================
+            // INITIALIZATION
+            // ========================================
+            function init() {
+                setupMobileMenu();
+                highlightCurrentPage();
+                setupFilters();
+                renderTemplates();
+            }
+
+            function setupMobileMenu() {
+                const menuBtn = document.getElementById('mobileMenuBtn');
+                const navLinks = document.getElementById('navLinks');
+                
+                menuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('active');
+                    const icon = menuBtn.querySelector('i');
+                    if (navLinks.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!navLinks.contains(e.target) && !menuBtn.contains(e.target) && navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        const icon = menuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+
+                // Close mobile menu when clicking a link
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                        const icon = menuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    });
+                });
+            }
+
+            function highlightCurrentPage() {
+                const currentPath = window.location.pathname;
+                const navLinks = document.querySelectorAll('.nav-links a:not(.btn)');
+                
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    
+                    if (href === currentPath || 
+                        href === currentPath.split('/').pop() || 
+                        (currentPath === '/' && href === 'index.html') ||
+                        (currentPath.endsWith('/') && href === 'index.html')) {
+                        link.classList.add('active');
+                    }
+                    
+                    if ((currentPath === '/' || currentPath.endsWith('/index.html') || currentPath.endsWith('/')) 
+                        && link.getAttribute('href') === 'index.html') {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            function setupFilters() {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        renderTemplates(btn.dataset.filter);
+                    });
+                });
+            }
+
+            // ========================================
+            // RENDERING
+            // ========================================
+            function generatePreviewHTML(type) {
+                const previews = {
+                    classic: `
+                        <div class="preview-classic">
+                            <div class="name">JOHN ANDERSON</div>
+                            <div class="title">Senior Software Engineer</div>
+                            <div class="section-title">EXPERIENCE</div>
+                            <div class="preview-line dark" style="width: 60%; margin-bottom: 4px;"></div>
+                            <div class="preview-line" style="margin-bottom: 8px;"></div>
+                            <div class="preview-line short"></div>
+                            <div class="section-title">EDUCATION</div>
+                            <div class="preview-line dark" style="width: 50%;"></div>
+                            <div class="preview-line short"></div>
+                            <div class="section-title">SKILLS</div>
+                            <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">AWS</span>
+                                <span class="skill-tag">Node.js</span>
+                            </div>
+                        </div>
+                    `,
+                    modern: `
+                        <div class="preview-modern">
+                            <div class="sidebar">
+                                <div class="name">JOHN<br>ANDERSON</div>
+                                <div style="font-size: 11px; color: #64748B; margin: 8px 0;">Software Engineer</div>
+                                <div class="section-title">CONTACT</div>
+                                <div class="preview-line short"></div>
+                                <div class="preview-line short"></div>
+                                <div class="section-title">SKILLS</div>
+                                <div class="preview-line"></div>
+                                <div class="preview-line"></div>
+                                <div class="preview-line short"></div>
+                            </div>
+                            <div class="main">
+                                <div class="section-title">EXPERIENCE</div>
+                                <div class="preview-line dark" style="width: 50%;"></div>
+                                <div class="preview-line"></div>
+                                <div class="preview-line short"></div>
+                                <div class="section-title">EDUCATION</div>
+                                <div class="preview-line dark" style="width: 60%;"></div>
+                                <div class="preview-line short"></div>
+                            </div>
+                        </div>
+                    `,
+                    creative: `
+                        <div class="preview-creative">
+                            <div class="header">
+                                <div class="avatar"></div>
+                                <div>
+                                    <div class="name">JOHN ANDERSON</div>
+                                    <div style="color: #64748B; font-size: 13px;">Creative Director</div>
+                                </div>
+                            </div>
+                            <div class="section-title">WORK EXPERIENCE</div>
+                            <div class="preview-line dark" style="width: 40%;"></div>
+                            <div class="preview-line"></div>
+                            <div class="preview-line medium"></div>
+                            <div class="section-title">EDUCATION</div>
+                            <div class="preview-line dark" style="width: 50%;"></div>
+                            <div class="preview-line short"></div>
+                        </div>
+                    `,
+                    executive: `
+                        <div class="preview-executive">
+                            <div class="name">JOHN ANDERSON</div>
+                            <div class="title">CHIEF TECHNOLOGY OFFICER</div>
+                            <div class="section-title">EXECUTIVE SUMMARY</div>
+                            <div class="preview-line"></div>
+                            <div class="preview-line medium"></div>
+                            <div class="section-title">LEADERSHIP EXPERIENCE</div>
+                            <div class="preview-line dark" style="width: 45%;"></div>
+                            <div class="preview-line"></div>
+                            <div class="preview-line short"></div>
+                        </div>
+                    `,
+                    minimal: `
+                        <div class="preview-minimal">
+                            <div class="name">John Anderson</div>
+                            <div style="color: #64748B; margin-bottom: 20px; font-size: 14px;">software engineer</div>
+                            <div class="section-title">Experience</div>
+                            <div class="preview-line" style="width: 40%;"></div>
+                            <div class="preview-line"></div>
+                            <div class="preview-line short"></div>
+                            <div class="section-title">Education</div>
+                            <div class="preview-line" style="width: 50%;"></div>
+                            <div class="preview-line short"></div>
+                        </div>
+                    `
+                };
+                return previews[type] || previews.classic;
+            }
+
+            function renderTemplates(filter = 'all') {
+                const grid = document.getElementById('templatesGrid');
+                const filtered = filter === 'all' ? templates : templates.filter(t => t.category === filter);
+                
+                grid.innerHTML = filtered.map(template => `
+                    <div class="template-card" onclick="window.location.href='builder.html?template=${template.id}'">
+                        <div class="template-preview">
+                            ${generatePreviewHTML(template.previewType)}
+                        </div>
+                        <div class="template-info">
+                            <span class="template-badge">${template.badge}</span>
+                            <h3>${template.name}</h3>
+                            <p>${template.description}</p>
+                            <a href="builder.html?template=${template.id}" class="use-template-btn" onclick="event.stopPropagation()">
+                                Use Template <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Initialize
+            init();
+        })();
+    </script>
+</body>
+</html>

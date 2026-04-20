@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description"
+        content="Expert career advice, resume tips, and job search strategies to help you land your dream job.">
+    <meta name="theme-color" content="#0F172A">
+    <title>Blog - ResumeCraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0F172A;
+            --primary-mid: #1E293B;
+            --accent-teal: #0D9488;
+            --accent-gold: #CA8A04;
+            --accent-coral: #E0524B;
+            --accent-blue: #3B82F6;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --text-light: #94A3B8;
+            --border-light: #E2E8F0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --font-primary: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.75rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent-teal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-teal);
+        }
+
+        .nav-links .btn:hover {
+            color: #0F172A;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+            color: white;
+            box-shadow: var(--shadow-md), 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .nav-links .btn {
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl), 0 8px 20px rgba(13, 148, 136, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 0rem;
+            flex: 1;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-category {
+            color: var(--accent-teal);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .blog-excerpt {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8125rem;
+            color: var(--text-light);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: 24px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-light);
+            color: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-header-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .modal-content {
+            padding: 2.5rem;
+        }
+
+        .modal-category {
+            color: var(--accent-teal);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .modal-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .modal-body {
+            color: var(--text-dark);
+        }
+
+        .modal-body h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .modal-body p {
+            margin-bottom: 1.25rem;
+            color: var(--text-muted);
+        }
+
+        .modal-body ul {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .modal-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+            font-size: 0.9375rem;
+        }
+
+        .footer-links h5 {
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            /* Modal responsive */
+            .modal-container {
+                margin: 1rem;
+                max-height: calc(100vh - 2rem);
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .modal-header-image {
+                height: 180px;
+                font-size: 3rem;
+            }
+
+            .modal-close {
+                top: 1rem;
+                right: 1rem;
+                width: 36px;
+                height: 36px;
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-file-alt"></i><span>ResumeCraft</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="templates.html">Templates</a>
+                <a href="atsscore.html">ATS Score</a>
+                <a href="builder.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Start Building</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Career Resources & Insights</h1>
+            <p>Expert advice to help you build a standout resume and advance your career.</p>
+        </div>
+        <div class="blog-grid" id="blogGrid"></div>
+    </div>
+
+    <!-- Blog Modal -->
+    <div class="modal-overlay" id="blogModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeModalBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header-image" id="modalImage">
+                <i class="fas fa-pen"></i>
+            </div>
+            <div class="modal-content">
+                <div class="modal-category" id="modalCategory">Resume Tips</div>
+                <h2 class="modal-title" id="modalTitle">Blog Title</h2>
+                <div class="modal-meta">
+                    <span id="modalDate"><i class="far fa-calendar"></i> Date</span>
+                    <span id="modalReadTime"><i class="far fa-clock"></i> Read time</span>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" style="color: white;">
+                        <i class="fas fa-file-alt"></i>
+                        <span>ResumeCraft</span>
+                    </a>
+                    <p>Create professional, ATS-friendly resumes that help you land your dream job.</p>
+                </div>
+                <div class="footer-links">
+                    <h5>Product</h5>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#templates">Templates</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="resume-examples.html">Resume Examples</a></li>
+                        <li><a href="career-tips.html">Career Tips</a></li>
+                        <li><a href="help-center.html">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced blog data with full content for modal
+        const blogPosts = [
+            {
+                category: 'Resume Tips',
+                title: '10 Action Verbs That Will Make Your Resume Stand Out',
+                excerpt: 'Discover the power words that recruiters love and how to use them effectively.',
+                image: 'pen',
+                date: 'Mar 15, 2024',
+                readTime: '5 min read',
+                fullContent: `
+                    <p>Using strong action verbs on your resume can transform a passive, duty-based list into a compelling story of achievement and impact. Recruiters and hiring managers see hundreds of resumes, and the right verbs can make yours stand out immediately.</p>
+                    <h3>Why Action Verbs Matter</h3>
+                    <p>Action verbs convey confidence, leadership, and results. Instead of saying "Was responsible for managing a team," try "Led a cross-functional team of 8 to deliver a $2M project ahead of schedule." The difference is clear: one describes a role, the other demonstrates a result.</p>
+                    <h3>Top 10 Power Words to Use Now</h3>
+                    <ul>
+                        <li><strong>Spearheaded:</strong> Ideal for showing leadership and initiative on new projects.</li>
+                        <li><strong>Orchestrated:</strong> Perfect for complex projects requiring coordination of multiple resources or departments.</li>
+                        <li><strong>Amplified:</strong> Use this when you increased metrics like sales, engagement, or efficiency.</li>
+                        <li><strong>Streamlined:</strong> Shows you improved processes and saved time or money.</li>
+                        <li><strong>Cultivated:</strong> Excellent for relationship-building roles in sales, partnerships, or management.</li>
+                        <li><strong>Pioneered:</strong> Demonstrates innovation and being first to market with an idea.</li>
+                        <li><strong>Revitalized:</strong> Great for turning around struggling projects or teams.</li>
+                        <li><strong>Exceeded:</strong> Quantifiable proof that you go above and beyond expectations.</li>
+                        <li><strong>Negotiated:</strong> Shows value in cost-saving or deal-closing scenarios.</li>
+                        <li><strong>Mentored:</strong> Highlights leadership and people development skills.</li>
+                    </ul>
+                    <p>Start every bullet point with a strong verb and follow it with the context, action, and result (CAR method). Your resume will instantly become more dynamic and ATS-friendly.</p>
+                `
+            },
+            {
+                category: 'Job Search',
+                title: 'How to Tailor Your Resume for Each Job Application',
+                excerpt: 'Learn the art of customizing your resume to match job descriptions perfectly.',
+                image: 'bullseye',
+                date: 'Mar 10, 2024',
+                readTime: '7 min read',
+                fullContent: `
+                    <p>One of the biggest mistakes job seekers make is using a "one-size-fits-all" resume. Tailoring your resume doesn't mean rewriting it from scratch every time, but it does require strategic adjustments to align with the specific keywords and requirements of each job posting.</p>
+                    <h3>Step 1: Analyze the Job Description</h3>
+                    <p>Read the job description carefully. Highlight the hard skills (software, certifications) and soft skills (communication, leadership) mentioned. Pay special attention to the "Responsibilities" and "Qualifications" sections—these are your cheat sheet for what the employer values most.</p>
+                    <h3>Step 2: Mirror the Language</h3>
+                    <p>If the job description says "project management," don't use "team oversight." Use the exact phrasing found in the posting. This is crucial for passing Applicant Tracking Systems (ATS) which scan for keyword frequency and relevance.</p>
+                    <h3>Step 3: Reorder Your Bullet Points</h3>
+                    <p>Don't bury your most relevant experience at the bottom of a job entry. Place the achievements that directly map to the job description at the top of your list for each role. Recruiters skim in an F-pattern; make sure the right info hits their eyes first.</p>
+                    <p>By spending just 10-15 minutes customizing each application, you can significantly increase your callback rate and move from the "maybe" pile to the "yes" pile.</p>
+                `
+            },
+            {
+                category: 'Career Advice',
+                title: 'The Ultimate Guide to ATS-Friendly Resume Formatting',
+                excerpt: 'Everything you need to know about getting past applicant tracking systems.',
+                image: 'robot',
+                date: 'Mar 5, 2024',
+                readTime: '6 min read',
+                fullContent: `
+                    <p>You could be the perfect candidate, but if your resume isn't parsed correctly by an Applicant Tracking System (ATS), a human will never see it. Over 75% of resumes are rejected by ATS software before a recruiter lays eyes on them. Here's how to make sure yours survives the bots.</p>
+                    <h3>The Golden Rules of ATS Formatting</h3>
+                    <ul>
+                        <li><strong>Use Standard Headings:</strong> Stick to "Work Experience," "Education," and "Skills." Avoid creative headers like "Where I've Been" or "My Toolbox."</li>
+                        <li><strong>Ditch the Columns and Tables:</strong> ATS software reads left to right. Columns confuse the parser and can jumble your text.</li>
+                        <li><strong>Save as .DOCX or .PDF:</strong> While PDF is standard, some older ATS struggle with it. Always follow the employer's instruction. If not specified, .DOCX is the safest bet.</li>
+                        <li><strong>No Graphics or Icons:</strong> Those fancy skill-rating bars or headshot photos are kryptonite to an ATS. They will either be ignored or, worse, corrupt the text extraction.</li>
+                    </ul>
+                    <h3>Keyword Density Matters</h3>
+                    <p>Include keywords from the job description naturally throughout your resume. Don't just list them in a "Skills" section; weave them into your job bullet points to show context and proficiency.</p>
+                    <p>Remember: A resume is a document for robots first, humans second. Use a clean, simple layout to ensure your content is read and ranked highly.</p>
+                `
+            },
+            {
+                category: 'Interview Prep',
+                title: 'Common Interview Questions and How to Answer Them',
+                excerpt: 'Prepare for your next interview with these proven response strategies.',
+                image: 'comments',
+                date: 'Feb 28, 2024',
+                readTime: '8 min read',
+                fullContent: `
+                    <p>While you can't predict every question, you can prepare for the most common themes. Behavioral and situational questions are the backbone of modern interviews. Mastering these will help you feel calm, confident, and articulate.</p>
+                    <h3>1. "Tell me about yourself."</h3>
+                    <p>This isn't an invitation to recite your life story. Use the Present-Past-Future formula: Briefly explain your current role, highlight a relevant achievement from the past, and explain why you're excited about this future opportunity.</p>
+                    <h3>2. "What is your greatest weakness?"</h3>
+                    <p>Don't use the cliché "I'm a perfectionist." Instead, choose a genuine skill that isn't critical to the job, and explain the steps you're actively taking to improve it. Example: "I've been working on my public speaking by volunteering to present at team meetings."</p>
+                    <h3>3. "Why do you want to work here?"</h3>
+                    <p>This is a test of your research. Mention the company's specific products, culture, or recent news. Connect their mission to your personal career goals. Generic flattery won't cut it.</p>
+                    <h3>The STAR Method</h3>
+                    <p>For behavioral questions ("Tell me about a time when..."), always structure your answer with <strong>S</strong>ituation, <strong>T</strong>ask, <strong>A</strong>ction, <strong>R</strong>esult. This framework keeps your answer concise and impactful.</p>
+                `
+            },
+            {
+                category: 'Resume Tips',
+                title: 'How to Quantify Your Achievements on Your Resume',
+                excerpt: 'Turn vague statements into powerful, metric-driven accomplishments.',
+                image: 'chart-line',
+                date: 'Feb 20, 2024',
+                readTime: '4 min read',
+                fullContent: `
+                    <p>Numbers don't lie. A resume bullet point with a metric is 10x more convincing than a generic statement. Quantifying your achievements provides context and scale, allowing hiring managers to visualize the value you can bring to their team.</p>
+                    <h3>If You Don't Have Access to Hard Data</h3>
+                    <p>Not everyone works in sales or marketing with clear revenue targets. You can still quantify your work using:</p>
+                    <ul>
+                        <li><strong>Frequency:</strong> "Resolved 50+ customer support tickets daily."</li>
+                        <li><strong>Scale:</strong> "Managed a budget of $50,000 for departmental events."</li>
+                        <li><strong>Time:</strong> "Reduced onboarding time for new hires by 20%."</li>
+                        <li><strong>Size:</strong> "Led a team of 12 engineers across 3 time zones."</li>
+                    </ul>
+                    <h3>Transforming Weak Bullets into Strong Bullets</h3>
+                    <p><strong>Weak:</strong> Helped increase social media followers.<br>
+                    <strong>Strong:</strong> Grew Instagram audience by 45% (from 2.2k to 3.2k) in 6 months through targeted content strategy.</p>
+                    <p>Review your resume and ask yourself: "How many? How much? How often?" Adding just one number to each role can dramatically change the perception of your impact.</p>
+                `
+            },
+            {
+                category: 'Career Advice',
+                title: 'Remote Work Resume: What Employers Are Looking For',
+                excerpt: 'Highlight the skills that matter most for remote positions.',
+                image: 'laptop',
+                date: 'Feb 15, 2024',
+                readTime: '5 min read',
+                fullContent: `
+                    <p>The shift to remote and hybrid work is permanent. But succeeding in a remote role requires a specific set of soft skills and technical competencies that differ from traditional office work. Your resume needs to prove you can be productive without direct supervision.</p>
+                    <h3>Essential Remote Skills to List</h3>
+                    <ul>
+                        <li><strong>Asynchronous Communication:</strong> Show you can write clearly and document processes thoroughly (experience with Slack, Notion, or Loom is a plus).</li>
+                        <li><strong>Self-Management & Time Management:</strong> Highlight times you worked independently, met deadlines without reminders, or managed your own project schedule.</li>
+                        <li><strong>Digital Collaboration Tools:</strong> Explicitly list proficiency in Zoom, Microsoft Teams, Google Workspace, Miro, or Jira.</li>
+                        <li><strong>Reliability & Focus:</strong> Mention any long-term remote experience, even if it was just a few days a week pre-pandemic.</li>
+                    </ul>
+                    <h3>How to Frame Your Experience</h3>
+                    <p>Instead of saying "Worked from home occasionally," try: "Successfully managed cross-functional projects with distributed teams across 4 time zones."</p>
+                    <p>Employers are looking for people who are proactive communicators and problem-solvers. Demonstrate that you are not just looking for a "work from home" perk, but that you have a "work from anywhere" skill set.</p>
+                `
+            }
+        ];
+
+        // Render blog cards
+        const grid = document.getElementById('blogGrid');
+        grid.innerHTML = blogPosts.map((post, index) => `
+            <div class="blog-card" data-index="${index}">
+                <div class="blog-image"><i class="fas fa-${post.image}"></i></div>
+                <div class="blog-content">
+                    <div class="blog-category">${post.category}</div>
+                    <h3 class="blog-title">${post.title}</h3>
+                    <p class="blog-excerpt">${post.excerpt}</p>
+                    <div class="blog-meta"><span><i class="far fa-calendar"></i> ${post.date}</span><span><i class="far fa-clock"></i> ${post.readTime}</span></div>
+                </div>
+            </div>
+        `).join('');
+
+        // Modal elements
+        const modal = document.getElementById('blogModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDate = document.getElementById('modalDate');
+        const modalReadTime = document.getElementById('modalReadTime');
+        const modalBody = document.getElementById('modalBody');
+        const closeBtn = document.getElementById('closeModalBtn');
+
+        // Function to open modal with specific blog data
+        function openModal(index) {
+            const post = blogPosts[index];
+            modalImage.innerHTML = `<i class="fas fa-${post.image}"></i>`;
+            modalCategory.textContent = post.category;
+            modalTitle.textContent = post.title;
+            modalDate.innerHTML = `<i class="far fa-calendar"></i> ${post.date}`;
+            modalReadTime.innerHTML = `<i class="far fa-clock"></i> ${post.readTime}`;
+            modalBody.innerHTML = post.fullContent;
+
+            // Show modal and prevent body scroll
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal function
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Add click listeners to blog cards
+        document.querySelectorAll('.blog-card').forEach(card => {
+            card.addEventListener('click', function (e) {
+                const index = this.getAttribute('data-index');
+                openModal(index);
+            });
+        });
+
+        // Close modal when clicking close button
+        closeBtn.addEventListener('click', closeModal);
+
+        // Close modal when clicking overlay background
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.style.display === 'flex') {
+                closeModal();
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+            const icon = document.querySelector('.mobile-menu-btn i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+    </script>
+</body>
+
+</html>

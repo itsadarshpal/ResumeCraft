@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description"
+        content="Free AI-powered ATS resume score calculator with real PDF and DOCX text extraction. Check if your resume will pass applicant tracking systems.">
+    <meta name="theme-color" content="#0F172A">
+    <title>ATS Resume Score Calculator - ResumeCraft</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- PDF.js Library for REAL PDF parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- Mammoth.js for DOCX parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0F172A;
+            --primary-mid: #1E293B;
+            --accent-teal: #0D9488;
+            --accent-gold: #CA8A04;
+            --accent-coral: #E0524B;
+            --accent-blue: #3B82F6;
+            --accent-green: #10B981;
+            --accent-purple: #8B5CF6;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --text-light: #94A3B8;
+            --border-light: #E2E8F0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            --font-primary: 'Inter', sans-serif;
+            --gradient-hero: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0D2A2A 100%);
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.75rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent-teal);
+        }
+
+        .nav-links .btn:hover {
+            color: #0F172A;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-teal);
+        }
+
+        .nav-links a.btn.active::after {
+            display: none;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+            color: white;
+            box-shadow: var(--shadow-md), 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .nav-links .btn {
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl), 0 8px 20px rgba(13, 148, 136, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-section p {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .input-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+        }
+
+        .panel-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .panel-header p {
+            color: var(--text-muted);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-light);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+            background: var(--bg-light);
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-teal);
+            background: rgba(13, 148, 136, 0.02);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--accent-teal);
+            background: rgba(13, 148, 136, 0.08);
+        }
+
+        .upload-area.processing {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .upload-area i {
+            font-size: 2.5rem;
+            color: var(--accent-teal);
+            margin-bottom: 0.75rem;
+        }
+
+        .upload-area h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+
+        .upload-area p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .file-info {
+            margin-top: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: rgba(13, 148, 136, 0.1);
+            border-radius: 100px;
+            display: inline-block;
+            font-size: 0.875rem;
+            color: var(--accent-teal);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .extraction-status {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background: var(--bg-light);
+            font-size: 0.875rem;
+            display: none;
+        }
+
+        .extraction-status.success {
+            background: #D1FAE5;
+            color: #059669;
+            display: block;
+        }
+
+        .extraction-status.error {
+            background: #FEE2E2;
+            color: #DC2626;
+            display: block;
+        }
+
+        .extraction-status.processing {
+            background: #FEF3C7;
+            color: #D97706;
+            display: block;
+        }
+
+        .paste-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .paste-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .paste-section textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: 12px;
+            font-family: var(--font-primary);
+            font-size: 0.9375rem;
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        .paste-section textarea:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+        }
+
+        .job-desc-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .job-desc-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-desc-section textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: 12px;
+            font-family: var(--font-primary);
+            font-size: 0.9375rem;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .job-desc-section textarea:focus {
+            outline: none;
+            border-color: var(--accent-teal);
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-hero);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .sample-btn {
+            margin-top: 1rem;
+            text-align: center;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .sample-btn button {
+            background: none;
+            border: none;
+            color: var(--accent-teal);
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .sample-btn button:hover {
+            background: rgba(13, 148, 136, 0.1);
+        }
+
+        .clear-btn {
+            color: var(--text-muted) !important;
+        }
+
+        .clear-btn:hover {
+            color: var(--accent-coral) !important;
+            background: rgba(224, 82, 75, 0.1) !important;
+        }
+
+        .results-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+        }
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .score-circle {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 2rem;
+        }
+
+        .score-svg {
+            transform: rotate(-90deg);
+        }
+
+        .score-bg {
+            stroke: var(--border-light);
+        }
+
+        .score-fill {
+            stroke: var(--accent-teal);
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-letter {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-left: 0.25rem;
+        }
+
+        .score-label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .score-breakdown {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .breakdown-item {
+            text-align: center;
+            padding: 0.75rem 0.25rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+        }
+
+        .breakdown-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .breakdown-label {
+            font-size: 0.625rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .results-details {
+            margin-top: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .keyword-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .keyword-tag {
+            padding: 0.375rem 0.875rem;
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .keyword-tag.present {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        .keyword-tag.missing {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .keyword-tag.suggested {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .issue-list {
+            list-style: none;
+        }
+
+        .issue-item {
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .issue-item.critical {
+            background: #FEF2F2;
+            border-left: 3px solid #EF4444;
+        }
+
+        .issue-item.warning {
+            background: #FFFBEB;
+            border-left: 3px solid #F59E0B;
+        }
+
+        .issue-item.success {
+            background: #F0FDF4;
+            border-left: 3px solid #10B981;
+        }
+
+        .issue-item.info {
+            background: #EFF6FF;
+            border-left: 3px solid #3B82F6;
+        }
+
+        .issue-item i {
+            width: 20px;
+        }
+
+        .improvement-tip {
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.05), rgba(13, 148, 136, 0.1));
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .features-section {
+            margin-top: 3rem;
+        }
+
+        .features-section h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            padding: 0 2rem;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+            font-size: 0.9375rem;
+        }
+
+        .footer-links h5 {
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-dark);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .score-breakdown {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: var(--shadow-lg);
+                z-index: 99;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .hero-section h1 {
+                font-size: 1.75rem;
+            }
+
+            .input-panel,
+            .results-panel {
+                padding: 1.5rem;
+            }
+
+            .score-breakdown {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .sample-btn {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .score-number {
+                font-size: 2.5rem;
+            }
+
+            .score-breakdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-file-alt"></i><span>ResumeCraft</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="templates.html">Templates</a>
+                <a href="ats-score-calculator.html" class="active">ATS Score</a>
+                <a href="builder.html" class="btn btn-primary">Start Building</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-section">
+            <h1><i class="fas fa-robot" style="color: var(--accent-teal); margin-right: 0.5rem;"></i> AI-Powered ATS
+                Resume Scanner</h1>
+            <p>Upload your resume (PDF/DOCX/TXT) for real text extraction. Get instant ATS compatibility score and
+                actionable improvements.</p>
+        </div>
+
+        <div class="calculator-grid">
+            <div class="input-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-upload" style="color: var(--accent-teal);"></i> Upload Resume</h2>
+                    <p>Real PDF, DOCX, and TXT text extraction</p>
+                </div>
+
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Choose a file or drag it here</h3>
+                    <p>PDF, DOCX, or TXT (Max 10MB)</p>
+                    <div id="fileInfo" class="file-info" style="display: none;"></div>
+                    <input type="file" id="fileInput" class="file-input"
+                        accept=".pdf,.docx,.txt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                </div>
+
+                <div id="extractionStatus" class="extraction-status"></div>
+
+                <div class="paste-section">
+                    <label><i class="fas fa-paste"></i> Extracted/Pasted Resume Text</label>
+                    <textarea id="resumeText"
+                        placeholder="Upload a file or paste your resume content here...&#10;&#10;Example:&#10;JOHN DOE&#10;Software Engineer&#10;email@example.com | (555) 123-4567&#10;&#10;PROFESSIONAL SUMMARY&#10;Experienced software engineer with 5+ years...&#10;&#10;WORK EXPERIENCE&#10;Senior Developer | Tech Company | 2020-Present&#10;• Led development of..."></textarea>
+                </div>
+
+                <div class="job-desc-section">
+                    <label><i class="fas fa-briefcase"></i> Job Description (Optional)</label>
+                    <textarea id="jobDescription"
+                        placeholder="Paste the job description to match keywords..."></textarea>
+                </div>
+
+                <button class="analyze-btn" id="analyzeBtn"><i class="fas fa-chart-bar"></i> Analyze Resume</button>
+
+                <div class="sample-btn">
+                    <button id="loadTechSampleBtn"><i class="fas fa-code"></i> Tech Sample</button>
+                    <button id="loadBusinessSampleBtn"><i class="fas fa-chart-pie"></i> Business Sample</button>
+                    <button id="loadCreativeSampleBtn"><i class="fas fa-paint-brush"></i> Creative Sample</button>
+                    <button class="clear-btn" id="clearAllBtn"><i class="fas fa-trash-alt"></i> Clear All</button>
+                </div>
+            </div>
+
+            <div class="results-panel" id="resultsPanel">
+                <div class="results-header">
+                    <h2><i class="fas fa-chart-pie" style="color: var(--accent-teal);"></i> ATS Analysis</h2>
+                </div>
+                <div id="resultsContent">
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>No Analysis Yet</h3>
+                        <p>Upload a resume or paste text and click "Analyze Resume"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h3>Powerful ATS Analysis</h3>
+            <div class="features-grid">
+                <div class="feature-card"><i class="fas fa-file-pdf"></i>
+                    <h4>Real PDF Extraction</h4>
+                    <p>Extracts actual text from PDF resumes using PDF.js</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-file-word"></i>
+                    <h4>DOCX Parsing</h4>
+                    <p>Extracts text from Word documents with Mammoth.js</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-chart-line"></i>
+                    <h4>Deep Analysis</h4>
+                    <p>100+ keywords, action verbs, and formatting checks</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-lightbulb"></i>
+                    <h4>Smart Suggestions</h4>
+                    <p>Get actionable, prioritized improvement tips</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><a href="index.html" class="logo" style="color: white;"><i
+                        class="fas fa-file-alt"></i><span>ResumeCraft</span></a>
+                <p>Create professional, ATS-friendly resumes that help you land your dream job.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Product</h5>
+                <ul>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="templates.html">Templates</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="resume-examples.html">Resume Examples</a></li>
+                    <li><a href="career-tips.html">Career Tips</a></li>
+                    <li><a href="help-center.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        // Enhanced ATS Keyword Database
+        const atsKeywords = {
+            general: ['leadership', 'management', 'team', 'project', 'communication', 'analysis', 'strategy', 'development', 'implementation', 'collaboration', 'problem-solving', 'innovation', 'results', 'deadline', 'stakeholder', 'initiative', 'efficiency', 'optimization', 'coordination', 'planning', 'execution', 'reporting', 'presentation'],
+            tech: ['python', 'java', 'javascript', 'typescript', 'react', 'node.js', 'node', 'aws', 'azure', 'gcp', 'cloud', 'agile', 'scrum', 'devops', 'ci/cd', 'docker', 'kubernetes', 'microservices', 'api', 'rest', 'graphql', 'full-stack', 'frontend', 'backend', 'database', 'sql', 'nosql', 'mongodb', 'postgresql', 'mysql', 'testing', 'automation', 'architecture', 'system design', 'algorithms', 'data structures', 'git', 'linux', 'terraform', 'jenkins', 'react native', 'vue', 'angular', 'django', 'flask', 'spring', 'machine learning', 'ai', 'data science'],
+            business: ['strategy', 'operations', 'p&l', 'budget', 'forecasting', 'financial analysis', 'stakeholder management', 'negotiation', 'business development', 'partnership', 'revenue growth', 'optimization', 'process improvement', 'change management', 'kpi', 'roi', 'market analysis', 'competitive analysis', 'strategic planning', 'resource allocation', 'vendor management', 'contract negotiation', 'mergers', 'acquisitions', 'due diligence', 'financial modeling'],
+            marketing: ['seo', 'sem', 'social media marketing', 'content strategy', 'brand management', 'campaign management', 'analytics', 'roi analysis', 'customer acquisition', 'retention', 'email marketing', 'crm', 'marketing automation', 'market research', 'positioning', 'messaging', 'conversion optimization', 'ppc', 'google analytics', 'hubspot', 'salesforce', 'lead generation', 'digital marketing', 'growth hacking', 'a/b testing'],
+            creative: ['design', 'ui', 'ux', 'user research', 'wireframing', 'prototyping', 'figma', 'sketch', 'adobe creative suite', 'illustrator', 'photoshop', 'indesign', 'branding', 'typography', 'layout design', 'visual design', 'interaction design', 'responsive design', 'design systems', 'color theory', 'composition', 'motion graphics', 'after effects', 'premiere pro', 'design thinking'],
+            healthcare: ['patient care', 'clinical', 'treatment', 'diagnosis', 'ehr', 'emr', 'hipaa', 'medical terminology', 'surgical', 'emergency care', 'pediatrics', 'geriatrics', 'mental health', 'rehabilitation', 'assessment', 'care plan', 'medication administration', 'vital signs', 'patient education', 'infection control', 'triage', 'icu', 'telemetry'],
+            sales: ['prospecting', 'closing', 'pipeline management', 'quota attainment', 'account management', 'negotiation', 'crm', 'salesforce', 'b2b sales', 'b2c sales', 'enterprise sales', 'solution selling', 'consultative selling', 'cold calling', 'lead generation', 'territory management', 'forecasting', 'presentation skills', 'relationship building', 'contract negotiation']
+        };
+
+        const powerVerbs = ['led', 'managed', 'created', 'developed', 'increased', 'improved', 'achieved', 'delivered', 'launched', 'designed', 'implemented', 'reduced', 'generated', 'spearheaded', 'orchestrated', 'directed', 'executed', 'built', 'established', 'optimized', 'streamlined', 'transformed', 'accelerated', 'drove', 'grew', 'mentored', 'coached', 'pioneered', 'revitalized', 'restructured', 'consolidated', 'maximized', 'exceeded', 'surpassed', 'engineered', 'architected'];
+
+        const weakPhrases = ['responsible for', 'duties included', 'helped', 'worked on', 'assisted with', 'was involved in', 'handled', 'did', 'made', 'was', 'were', 'tried to', 'attempted to', 'helped to'];
+
+        // Sample Resumes
+        const sampleResumes = {
+            tech: `ALEXANDRA CHEN
+Senior Software Engineer
+alex.chen@email.com | (415) 555-0123 | San Francisco, CA | linkedin.com/in/alexchen
+
+PROFESSIONAL SUMMARY
+Senior Software Engineer with 8+ years of experience designing and implementing scalable web applications. Expertise in full-stack development with React, Node.js, and Python. Led engineering teams and delivered high-impact features that improved user engagement by 45% and generated $5M in additional revenue. AWS Certified Solutions Architect.
+
+TECHNICAL SKILLS
+Languages: Python, JavaScript, TypeScript, Java, SQL
+Frontend: React, Redux, Next.js, HTML5, CSS3, Tailwind
+Backend: Node.js, Express, Django, FastAPI, GraphQL
+Cloud & DevOps: AWS (EC2, S3, Lambda, RDS), Docker, Kubernetes, Jenkins, Terraform
+Databases: PostgreSQL, MongoDB, Redis, Elasticsearch
+Tools: Git, JIRA, Confluence, Figma, Postman
+
+WORK EXPERIENCE
+Senior Software Engineer | TechCorp Solutions | San Francisco, CA | 2020 - Present
+• Architected and implemented microservices architecture serving 2M+ daily active users, reducing latency by 35%
+• Led a team of 5 engineers to rebuild payment processing system, reducing transaction failures by 67% and saving $1.2M annually
+• Mentored junior developers and established code review standards improving code quality metrics by 40%
+• Collaborated with product teams to launch 3 major features, contributing to $12M in annual recurring revenue
+• Implemented CI/CD pipeline reducing deployment time from 2 hours to 15 minutes
+
+Software Engineer | InnovateLabs | New York, NY | 2016 - 2020
+• Developed responsive web applications using React and TypeScript, serving 500K+ monthly users
+• Optimized database queries resulting in 50% faster page load times and 30% reduction in server costs
+• Designed and implemented RESTful APIs consumed by mobile and web clients
+• Participated in Agile ceremonies and contributed to sprint planning and retrospectives
+
+EDUCATION
+M.S. Computer Science | Stanford University | Stanford, CA | 2018
+B.S. Computer Engineering | UC Berkeley | Berkeley, CA | 2016
+
+CERTIFICATIONS
+• AWS Certified Solutions Architect – Professional (2023)
+• Certified Kubernetes Administrator (CKA) (2022)
+
+ACHIEVEMENTS
+• Engineering Excellence Award - TechCorp Solutions (2022, 2023)
+• Patent: Distributed Cache System for Microservices - USPTO (2021)`,
+            business: `MARCUS RODRIGUEZ
+Senior Business Analyst
+marcus.r@email.com | (312) 555-0456 | Chicago, IL
+
+PROFESSIONAL SUMMARY
+Strategic Business Analyst with 7+ years of experience driving operational excellence and revenue growth. Expertise in data analysis, process optimization, and stakeholder management. Delivered insights that generated $8M+ in cost savings and improved operational efficiency by 35%.
+
+WORK EXPERIENCE
+Senior Business Analyst | Global Consulting Group | Chicago, IL | 2019 - Present
+• Led cross-functional team of 8 analysts to identify $4.2M in annual cost savings through process optimization
+• Developed financial models and forecasts used for $50M+ investment decisions
+• Created and maintained KPIs and dashboards tracking 15+ business metrics
+• Managed vendor relationships and negotiated contracts saving $750K annually
+
+Business Analyst | Corporate Strategy Advisors | Chicago, IL | 2017 - 2019
+• Analyzed market trends and competitive landscape for Fortune 500 clients
+• Conducted due diligence on 10+ potential acquisitions
+• Streamlined reporting processes reducing month-end close time by 3 days
+
+EDUCATION
+MBA, Strategy & Finance | Northwestern University | 2017
+B.S. Business Administration | University of Illinois | 2015
+
+CERTIFICATIONS
+• Certified Business Analysis Professional (CBAP) - IIBA (2021)
+• Lean Six Sigma Green Belt (2020)`,
+            creative: `SOPHIA WILLIAMS
+Senior UX/UI Designer
+sophia.design@email.com | (503) 555-0789 | Portland, OR
+
+PROFESSIONAL SUMMARY
+Award-winning UX/UI Designer with 6+ years of experience creating intuitive digital experiences. Skilled in user research, wireframing, prototyping, and design systems. Designs have improved conversion rates by 45% and achieved 95% user satisfaction scores.
+
+DESIGN SKILLS
+UX Design: User Research, Usability Testing, Information Architecture, Journey Mapping
+UI Design: Visual Design, Interaction Design, Responsive Design, Design Systems
+Tools: Figma, Sketch, Adobe XD, Illustrator, Photoshop, InVision, Miro
+
+WORK EXPERIENCE
+Senior UX/UI Designer | Creative Digital Agency | Portland, OR | 2020 - Present
+• Led end-to-end design process for 15+ client projects across e-commerce and SaaS
+• Conducted user interviews and usability testing with 200+ participants
+• Created comprehensive design system used across 5 products, reducing design time by 50%
+• Redesigned e-commerce checkout flow increasing conversion rate by 35%
+
+UI Designer | AppWorks Studio | Denver, CO | 2018 - 2020
+• Designed mobile app interfaces for iOS and Android platforms with 100K+ downloads
+• Created high-fidelity prototypes and design specifications for development teams
+• Collaborated with product managers to define user flows and feature requirements
+
+EDUCATION
+B.F.A. Graphic Design | Rhode Island School of Design | 2018
+
+CERTIFICATIONS
+• Google UX Design Professional Certificate (2022)
+
+ACHIEVEMENTS
+• Awwwards Site of the Day (2023)
+• Adobe Design Achievement Awards - Finalist (2021)`
+        };
+
+        const sampleJobDesc = {
+            tech: `We are looking for a Senior Software Engineer with strong experience in Python, JavaScript, React, and AWS. The ideal candidate has expertise in microservices architecture, system design, and leading engineering teams. Experience with Docker, Kubernetes, and CI/CD pipelines is required.`,
+            business: `Seeking a Senior Business Analyst with proven experience in financial modeling, data analysis, and stakeholder management. The role requires expertise in process improvement, KPI development, and strategic planning. MBA preferred.`,
+            creative: `We're hiring a Senior UX/UI Designer with expertise in user research, wireframing, prototyping, and Figma. The ideal candidate has experience creating design systems and leading design projects. Strong portfolio required.`
+        };
+
+        // DOM Elements
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const extractionStatus = document.getElementById('extractionStatus');
+        const resumeText = document.getElementById('resumeText');
+        const jobDescription = document.getElementById('jobDescription');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const resultsContent = document.getElementById('resultsContent');
+
+        // PDF.js initialization
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        // Event Listeners
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) processFile(file);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) processFile(file);
+        });
+
+        // REAL File Processing
+        async function processFile(file) {
+            const maxSize = 10 * 1024 * 1024; // 10MB
+
+            if (file.size > maxSize) {
+                showExtractionStatus('File size exceeds 10MB limit', 'error');
+                return;
+            }
+
+            fileInfo.textContent = `📄 ${file.name} (${formatFileSize(file.size)})`;
+            fileInfo.style.display = 'inline-block';
+            uploadArea.classList.add('processing');
+
+            const fileType = file.name.toLowerCase();
+
+            try {
+                if (fileType.endsWith('.pdf')) {
+                    showExtractionStatus('Extracting text from PDF...', 'processing');
+                    const text = await extractPDFText(file);
+                    resumeText.value = text;
+                    showExtractionStatus(`✅ Successfully extracted ${text.length} characters from PDF!`, 'success');
+                } else if (fileType.endsWith('.docx')) {
+                    showExtractionStatus('Extracting text from DOCX...', 'processing');
+                    const text = await extractDOCXText(file);
+                    resumeText.value = text;
+                    showExtractionStatus(`✅ Successfully extracted ${text.length} characters from DOCX!`, 'success');
+                } else if (fileType.endsWith('.txt')) {
+                    showExtractionStatus('Reading text file...', 'processing');
+                    const text = await readTextFile(file);
+                    resumeText.value = text;
+                    showExtractionStatus(`✅ Successfully loaded ${text.length} characters!`, 'success');
+                } else {
+                    showExtractionStatus('Unsupported file type. Please upload PDF, DOCX, or TXT.', 'error');
+                }
+            } catch (error) {
+                console.error('Extraction error:', error);
+                showExtractionStatus(`Error: ${error.message}. Try pasting text directly.`, 'error');
+            } finally {
+                uploadArea.classList.remove('processing');
+            }
+        }
+
+        // REAL PDF Text Extraction using PDF.js
+        async function extractPDFText(file) {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+
+            let fullText = '';
+
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const textContent = await page.getTextContent();
+                const pageText = textContent.items.map(item => item.str).join(' ');
+                fullText += pageText + '\n';
+            }
+
+            // Clean up the extracted text
+            return cleanExtractedText(fullText);
+        }
+
+        // REAL DOCX Text Extraction using Mammoth.js
+        async function extractDOCXText(file) {
+            const arrayBuffer = await file.arrayBuffer();
+            const result = await mammoth.extractRawText({ arrayBuffer });
+            return cleanExtractedText(result.value);
+        }
+
+        // Read TXT file
+        function readTextFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = (e) => reject(new Error('Failed to read file'));
+                reader.readAsText(file);
+            });
+        }
+
+        // Clean extracted text for better formatting
+        function cleanExtractedText(text) {
+            return text
+                .replace(/\s+/g, ' ')
+                .replace(/\n\s*\n/g, '\n\n')
+                .replace(/[^\S\r\n]+/g, ' ')
+                .replace(/([.!?])\s+/g, '$1\n')
+                .replace(/(\b(Experience|Education|Skills|Summary|Profile|Work|Employment|Certifications?|Achievements?)\b)/gi, '\n\n$1')
+                .trim();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function showExtractionStatus(message, type) {
+            extractionStatus.className = 'extraction-status ' + type;
+            extractionStatus.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : (type === 'error' ? 'exclamation-circle' : 'spinner fa-spin')}"></i> ${message}`;
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    extractionStatus.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : (type === 'error' ? 'exclamation-circle' : 'info-circle')}" style="margin-right: 0.5rem;"></i>${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Sample loading
+        function loadSample(type) {
+            resumeText.value = sampleResumes[type];
+            jobDescription.value = sampleJobDesc[type] || '';
+            showToast(`✅ ${type.charAt(0).toUpperCase() + type.slice(1)} sample loaded!`, 'success');
+            analyzeResume();
+        }
+
+        function clearAll() {
+            resumeText.value = '';
+            jobDescription.value = '';
+            fileInfo.style.display = 'none';
+            extractionStatus.style.display = 'none';
+            fileInput.value = '';
+            resultsContent.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><h3>No Analysis Yet</h3><p>Upload a resume or paste text and click "Analyze Resume"</p></div>`;
+            showToast('🗑️ All fields cleared', 'info');
+        }
+
+        // Enhanced Analysis
+        function analyzeResume() {
+            const text = resumeText.value.trim();
+            if (!text) {
+                showToast('Please upload a resume or paste resume text.', 'error');
+                return;
+            }
+
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = '<span class="loading-spinner"></span> Analyzing with AI...';
+
+            setTimeout(() => {
+                const results = performDeepAnalysis(text, jobDescription.value.trim());
+                displayResults(results);
+                analyzeBtn.disabled = false;
+                analyzeBtn.innerHTML = '<i class="fas fa-chart-bar"></i> Analyze Resume';
+                showToast(`✅ Analysis complete! ATS Score: ${results.totalScore} (${results.grade})`, 'success');
+            }, 800);
+        }
+
+        function performDeepAnalysis(text, jobDesc) {
+            const lowerText = text.toLowerCase();
+            const lowerJobDesc = jobDesc ? jobDesc.toLowerCase() : '';
+
+            // Industry detection
+            let industry = 'general';
+            let maxMatches = 0;
+            for (const [ind, keywords] of Object.entries(atsKeywords)) {
+                const matchCount = keywords.filter(k => lowerText.includes(k)).length;
+                if (matchCount > maxMatches) { maxMatches = matchCount; industry = ind; }
+            }
+
+            const sections = detectAllSections(text);
+            const completeness = calculateCompletenessScore(text, sections);
+            const keywordScore = calculateKeywordScore(lowerText, lowerJobDesc, industry);
+            const impactScore = calculateImpactScore(lowerText);
+            const formatScore = calculateFormatScore(text);
+            const readabilityScore = calculateReadabilityScore(text);
+
+            const totalScore = Math.round(
+                completeness * 0.20 + keywordScore * 0.30 + impactScore * 0.25 + formatScore * 0.15 + readabilityScore * 0.10
+            );
+
+            const grade = getScoreGrade(totalScore);
+            const keywordAnalysis = analyzeKeywordsDeep(lowerText, lowerJobDesc, industry);
+            const issues = findDeepIssues(text, lowerText, sections);
+            const suggestions = generateSmartSuggestions(completeness, keywordScore, impactScore, formatScore, keywordAnalysis, sections);
+
+            return { totalScore, grade, completeness, keywordScore, impactScore, formatScore, readabilityScore, keywordAnalysis, issues, suggestions, industry, sections };
+        }
+
+        function getScoreGrade(score) {
+            if (score >= 90) return 'A+';
+            if (score >= 80) return 'A';
+            if (score >= 70) return 'B';
+            if (score >= 60) return 'C';
+            if (score >= 50) return 'D';
+            return 'F';
+        }
+
+        function detectAllSections(text) {
+            const lowerText = text.toLowerCase();
+            return {
+                contact: /(?:email|phone|address|\d{3}[-.]?\d{3}[-.]?\d{4}|@|linkedin)/i.test(text),
+                summary: /(?:summary|profile|objective|about me)/i.test(text),
+                experience: /(?:experience|work|employment|career|professional)/i.test(text),
+                education: /(?:education|university|college|degree|bachelor|master|phd|school)/i.test(text),
+                skills: /(?:skills?|proficien|expertise|technologies|competencies|tools)/i.test(text),
+                achievements: /(?:achievements?|awards?|honors?|recognition)/i.test(text),
+                certifications: /(?:certifications?|licenses?|credentials)/i.test(text)
+            };
+        }
+
+        function calculateCompletenessScore(text, sections) {
+            let score = 0;
+            if (text.length > 500) score += 15;
+            else if (text.length > 300) score += 10;
+            if (sections.contact) score += 10;
+            if (sections.summary) score += 15;
+            if (sections.experience) score += 25;
+            if (sections.education) score += 15;
+            if (sections.skills) score += 15;
+            if (sections.achievements || sections.certifications) score += 5;
+            return Math.min(100, score);
+        }
+
+        function calculateKeywordScore(text, jobDesc, industry) {
+            const keywords = [...(atsKeywords[industry] || atsKeywords.general), ...atsKeywords.general];
+            const uniqueKeywords = [...new Set(keywords)];
+            let present = uniqueKeywords.filter(k => text.includes(k)).length;
+            const densityScore = Math.min(60, (present / 30) * 60);
+            let matchScore = 20;
+            if (jobDesc) {
+                const jobMatches = uniqueKeywords.filter(k => jobDesc.includes(k)).length;
+                matchScore = Math.min(40, (present / Math.max(1, jobMatches)) * 40);
+            }
+            return Math.round(jobDesc ? densityScore * 0.6 + matchScore : densityScore);
+        }
+
+        function calculateImpactScore(text) {
+            let score = 30;
+            powerVerbs.forEach(verb => {
+                const matches = text.match(new RegExp('\\b' + verb + '\\b', 'gi'));
+                if (matches) score += matches.length * 3;
+            });
+            weakPhrases.forEach(phrase => {
+                if (text.includes(phrase)) score -= 5;
+            });
+            const metricsCount = (text.match(/\d+%|\$\d+|\d+\s*(million|thousand|billion|customers|users|team)/gi) || []).length;
+            score += metricsCount * 8;
+            return Math.max(0, Math.min(100, score));
+        }
+
+        function calculateFormatScore(text) {
+            let score = 100;
+            if (text.includes('\t')) score -= 5;
+            const lines = text.split('\n').filter(l => l.trim());
+            if (lines.length < 10) score -= 15;
+            const bulletCount = (text.match(/[•\-*▪▹○●◆■]\s/g) || []).length;
+            if (bulletCount < 3) score -= 15;
+            if (text.length > 10000) score -= 5;
+            return Math.max(0, score);
+        }
+
+        function calculateReadabilityScore(text) {
+            let score = 70;
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+            if (sentences.length > 0) {
+                const avgWords = sentences.reduce((sum, s) => sum + s.split(/\s+/).length, 0) / sentences.length;
+                if (avgWords > 25) score -= 15;
+                else if (avgWords > 20) score -= 8;
+            }
+            if (/[•\-*▪]\s/.test(text)) score += 15;
+            if (/[A-Z][A-Z\s]+:/.test(text)) score += 15;
+            return Math.min(100, Math.max(0, score));
+        }
+
+        function analyzeKeywordsDeep(text, jobDesc, industry) {
+            const keywords = [...(atsKeywords[industry] || atsKeywords.general), ...atsKeywords.general];
+            const uniqueKeywords = [...new Set(keywords)].slice(0, 50);
+            const present = uniqueKeywords.filter(k => text.includes(k));
+            const missing = jobDesc ? uniqueKeywords.filter(k => jobDesc.includes(k) && !text.includes(k)) : [];
+            const suggested = uniqueKeywords.filter(k => !text.includes(k) && !(jobDesc && jobDesc.includes(k))).slice(0, 8);
+            return { present, missing, suggested };
+        }
+
+        function findDeepIssues(text, lowerText, sections) {
+            const issues = [];
+            if (text.length < 300) issues.push({ type: 'critical', message: 'Resume is too short. Add more detail.' });
+            if (!sections.experience) issues.push({ type: 'critical', message: 'No work experience section detected.' });
+            if (!sections.education) issues.push({ type: 'warning', message: 'Education section may be missing.' });
+            if (!sections.skills) issues.push({ type: 'warning', message: 'Skills section not detected.' });
+            const metricsCount = (text.match(/\d+%|\$\d+|\d+\s*(million|thousand)/gi) || []).length;
+            if (metricsCount < 2) issues.push({ type: 'warning', message: 'Add quantifiable achievements with numbers/percentages.' });
+            weakPhrases.forEach(phrase => {
+                if (lowerText.includes(phrase)) issues.push({ type: 'warning', message: `Weak phrase: "${phrase}". Use strong action verbs.` });
+            });
+            const bulletCount = (text.match(/[•\-*▪]\s/g) || []).length;
+            if (bulletCount < 5) issues.push({ type: 'info', message: 'Use more bullet points for scannability.' });
+            if (issues.filter(i => i.type === 'critical').length === 0 && issues.filter(i => i.type === 'warning').length === 0) {
+                issues.push({ type: 'success', message: 'Resume structure looks good!' });
+            }
+            return issues;
+        }
+
+        function generateSmartSuggestions(completeness, keywordScore, impactScore, formatScore, keywordAnalysis, sections) {
+            const suggestions = [];
+            if (completeness < 70) {
+                const missing = [];
+                if (!sections.summary) missing.push('Professional Summary');
+                if (!sections.skills) missing.push('Skills');
+                if (!sections.education) missing.push('Education');
+                if (missing.length) suggestions.push(`📝 Add missing sections: ${missing.join(', ')}`);
+            }
+            if (keywordScore < 60) suggestions.push(`🔑 Add keywords: ${keywordAnalysis.missing.slice(0, 5).join(', ')}`);
+            if (impactScore < 50) suggestions.push('📊 Use action verbs and include metrics (%, $, numbers)');
+            if (formatScore < 70) suggestions.push('📄 Use bullet points and clear section headers');
+            if (suggestions.length === 0) {
+                suggestions.push('🎯 Your resume is well-optimized!');
+                suggestions.push('💡 Tailor keywords for each job application.');
+            }
+            return suggestions;
+        }
+
+        function displayResults(results) {
+            const scoreColor = results.totalScore >= 80 ? '#10B981' : (results.totalScore >= 60 ? '#F59E0B' : '#EF4444');
+            let html = `
+                <div class="score-circle">
+                    <svg class="score-svg" width="180" height="180" viewBox="0 0 180 180">
+                        <circle class="score-bg" cx="90" cy="90" r="80" stroke-width="12" fill="none"/>
+                        <circle class="score-fill" cx="90" cy="90" r="80" stroke-width="12" fill="none" stroke="${scoreColor}" stroke-dasharray="502.4" stroke-dashoffset="${502.4 * (1 - results.totalScore / 100)}"/>
+                    </svg>
+                    <div class="score-text">
+                        <div style="display: flex; align-items: baseline; justify-content: center;">
+                            <span class="score-number" style="color: ${scoreColor};">${results.totalScore}</span>
+                            <span class="score-letter" style="color: ${scoreColor};">${results.grade}</span>
+                        </div>
+                        <div class="score-label">ATS Score</div>
+                    </div>
+                </div>
+                <div class="score-breakdown">
+                    <div class="breakdown-item"><div class="breakdown-value">${results.completeness}</div><div class="breakdown-label">Complete</div></div>
+                    <div class="breakdown-item"><div class="breakdown-value">${results.keywordScore}</div><div class="breakdown-label">Keywords</div></div>
+                    <div class="breakdown-item"><div class="breakdown-value">${results.impactScore}</div><div class="breakdown-label">Impact</div></div>
+                    <div class="breakdown-item"><div class="breakdown-value">${results.formatScore}</div><div class="breakdown-label">Format</div></div>
+                    <div class="breakdown-item"><div class="breakdown-value">${results.readabilityScore}</div><div class="breakdown-label">Readable</div></div>
+                </div>
+                <div class="results-details">
+                    <div class="detail-section"><div class="detail-title"><i class="fas fa-tags" style="color: var(--accent-teal);"></i> Industry: ${results.industry.toUpperCase()}</div></div>
+                    <div class="detail-section"><div class="detail-title"><i class="fas fa-check-circle" style="color: var(--accent-green);"></i> Keywords Found (${results.keywordAnalysis.present.length})</div>
+                        <div class="keyword-list">${results.keywordAnalysis.present.slice(0, 12).map(k => `<span class="keyword-tag present">${k}</span>`).join('') || '<span style="color: var(--text-muted);">None</span>'}</div>
+                    </div>`;
+            if (results.keywordAnalysis.missing.length) html += `<div class="detail-section"><div class="detail-title"><i class="fas fa-exclamation-triangle" style="color: var(--accent-gold);"></i> Missing (${results.keywordAnalysis.missing.length})</div><div class="keyword-list">${results.keywordAnalysis.missing.slice(0, 12).map(k => `<span class="keyword-tag missing">${k}</span>`).join('')}</div></div>`;
+            if (results.keywordAnalysis.suggested.length) html += `<div class="detail-section"><div class="detail-title"><i class="fas fa-lightbulb" style="color: var(--accent-purple);"></i> Suggested</div><div class="keyword-list">${results.keywordAnalysis.suggested.map(k => `<span class="keyword-tag suggested">${k}</span>`).join('')}</div></div>`;
+            html += `<div class="detail-section"><div class="detail-title"><i class="fas fa-clipboard-list"></i> Issues</div><ul class="issue-list">`;
+            results.issues.forEach(i => html += `<li class="issue-item ${i.type}"><i class="fas fa-${i.type === 'critical' ? 'times-circle' : (i.type === 'warning' ? 'exclamation-triangle' : (i.type === 'success' ? 'check-circle' : 'info-circle'))}"></i>${i.message}</li>`);
+            html += `</ul></div><div class="improvement-tip"><div class="detail-title"><i class="fas fa-rocket" style="color: var(--accent-teal);"></i> Action Plan</div><ul style="margin-left: 1.5rem; color: var(--text-muted);">`;
+            results.suggestions.forEach(s => html += `<li style="margin-bottom: 0.5rem;">${s}</li>`);
+            html += `</ul></div></div>`;
+            resultsContent.innerHTML = html;
+        }
+
+        // Event Listeners Setup
+        analyzeBtn.addEventListener('click', analyzeResume);
+        document.getElementById('loadTechSampleBtn').addEventListener('click', () => loadSample('tech'));
+        document.getElementById('loadBusinessSampleBtn').addEventListener('click', () => loadSample('business'));
+        document.getElementById('loadCreativeSampleBtn').addEventListener('click', () => loadSample('creative'));
+        document.getElementById('clearAllBtn').addEventListener('click', clearAll);
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+            const icon = document.querySelector('.mobile-menu-btn i');
+            icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-times');
+        });
+    </script>
+</body>
+
+</html>

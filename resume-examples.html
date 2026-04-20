@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description"
+        content="Browse professional resume examples by industry. View complete sample resumes with all sections filled out.">
+    <meta name="theme-color" content="#0F172A">
+    <title>Resume Examples - ResumeCraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0F172A;
+            --accent-teal: #0D9488;
+            --accent-gold: #CA8A04;
+            --accent-blue: #3B82F6;
+            --accent-coral: #E0524B;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --border-light: #E2E8F0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            --font-primary: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.75rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent-teal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-teal);
+        }
+
+        .nav-links .btn:hover {
+            color: #0F172A;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+            color: white;
+            box-shadow: var(--shadow-md), 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .nav-links .btn {
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl), 0 8px 20px rgba(13, 148, 136, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 0.5rem;
+            flex: 1;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.625rem 1.5rem;
+            background: white;
+            border: 1.5px solid var(--border-light);
+            border-radius: 100px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--accent-teal);
+            color: white;
+            border-color: var(--accent-teal);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .example-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .example-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-teal);
+        }
+
+        .example-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.1), rgba(13, 148, 136, 0.05));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .example-icon i {
+            font-size: 1.75rem;
+            color: var(--accent-teal);
+        }
+
+        .example-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .example-card p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .view-example {
+            color: var(--accent-teal);
+            font-weight: 500;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-light);
+            color: var(--accent-coral);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Resume Preview in Modal */
+        .resume-demo {
+            background: white;
+            font-family: var(--font-primary);
+        }
+
+        .demo-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .demo-title {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .demo-contact {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .demo-contact i {
+            margin-right: 0.5rem;
+            color: var(--accent-teal);
+            width: 16px;
+        }
+
+        .demo-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-teal);
+            border-bottom: 2px solid var(--accent-teal);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .demo-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.25rem;
+            flex-wrap: wrap;
+        }
+
+        .demo-item-title {
+            font-weight: 600;
+        }
+
+        .demo-item-subtitle {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .demo-item-date {
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+        }
+
+        .demo-item-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .demo-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .demo-skill-tag {
+            background: var(--bg-light);
+            padding: 0.25rem 0.875rem;
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .modal-actions {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-btn.primary {
+            background: var(--accent-teal);
+            color: white;
+            border: none;
+        }
+
+        .modal-btn.primary:hover {
+            background: #0F766E;
+        }
+
+        .modal-btn.secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 1.5px solid var(--border-light);
+        }
+
+        .modal-btn.secondary:hover {
+            border-color: var(--accent-teal);
+        }
+
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+            font-size: 0.9375rem;
+        }
+
+        .footer-links h5 {
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .modal-container {
+                max-height: 95vh;
+            }
+
+            .modal-header {
+                padding: 1rem 1.25rem;
+            }
+
+            .modal-body {
+                padding: 1.25rem;
+            }
+
+            .modal-actions {
+                padding: 1rem 1.25rem;
+                flex-direction: column;
+            }
+
+            .modal-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .demo-name {
+                font-size: 1.5rem;
+            }
+
+            .demo-contact {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+                justify-content: flex-start;
+            }
+
+            .filter-btn {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-file-alt"></i><span>ResumeCraft</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="templates.html">Templates</a>
+                <a href="atsscore.html">ATS Score</a>
+                <a href="builder.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Start Building</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Resume Examples by Industry</h1>
+            <p>View professionally written resume samples for every career path</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All Examples</button>
+            <button class="filter-btn" data-filter="tech">💻 Tech</button>
+            <button class="filter-btn" data-filter="business">📊 Business</button>
+            <button class="filter-btn" data-filter="creative">🎨 Creative</button>
+            <button class="filter-btn" data-filter="healthcare">🏥 Healthcare</button>
+            <button class="filter-btn" data-filter="marketing">📈 Marketing</button>
+        </div>
+
+        <div class="examples-grid" id="examplesGrid"></div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="resumeModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="modalTitle">Software Engineer Resume</h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-actions">
+                <button class="modal-btn secondary" onclick="closeModal()">Close</button>
+                <a href="builder.html" class="modal-btn primary"><i class="fas fa-pen"></i> Create Similar Resume</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color: white;"><i
+                        class="fas fa-file-alt"></i><span>ResumeCraft</span></a>
+                <p>Create professional, ATS-friendly resumes that help you land your dream job.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Product</h5>
+                <ul>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="templates.html">Templates</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="resume-examples.html">Resume Examples</a></li>
+                    <li><a href="career-tips.html">Career Tips</a></li>
+                    <li><a href="help-center.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Resume Examples Data with complete demo content
+        const resumeExamples = [
+            {
+                id: 'software-engineer',
+                category: 'tech',
+                title: 'Software Engineer',
+                icon: 'code',
+                description: 'Full-stack developer with 6+ years of experience in scalable web applications.',
+                demo: {
+                    name: 'Michael Chen',
+                    title: 'Senior Software Engineer',
+                    contact: { email: 'michael.chen@email.com', phone: '(415) 555-0123', location: 'San Francisco, CA' },
+                    summary: 'Senior Software Engineer with 6+ years of experience designing and implementing scalable web applications. Expertise in full-stack development with React, Node.js, and Python. Proven track record of leading engineering teams and delivering high-impact features that improved user engagement by 45%.',
+                    experience: [
+                        { title: 'Senior Software Engineer', company: 'TechCorp Solutions', location: 'San Francisco, CA', date: '2020 — Present', desc: '• Architected and implemented microservices architecture serving 2M+ daily active users\n• Led a team of 5 engineers to rebuild the core payment processing system, reducing transaction failures by 67%\n• Mentored junior developers and established code review standards that improved code quality metrics by 40%\n• Collaborated with product teams to launch 3 major features, contributing to $12M in annual recurring revenue' },
+                        { title: 'Software Engineer', company: 'InnovateLabs', location: 'New York, NY', date: '2018 — 2020', desc: '• Developed responsive web applications using React and TypeScript\n• Optimized database queries resulting in 50% faster page load times\n• Implemented CI/CD pipeline reducing deployment time from 2 hours to 15 minutes\n• Participated in Agile ceremonies and contributed to sprint planning and retrospectives' }
+                    ],
+                    education: [
+                        { degree: 'M.S. Computer Science', school: 'Stanford University', location: 'Stanford, CA', year: '2018' },
+                        { degree: 'B.S. Computer Engineering', school: 'UC Berkeley', location: 'Berkeley, CA', year: '2016' }
+                    ],
+                    achievements: [
+                        { title: 'Engineering Excellence Award', org: 'TechCorp Solutions', date: '2022', desc: 'Recognized for outstanding technical leadership and mentorship' },
+                        { title: 'Patent: Distributed Cache System', org: 'USPTO', date: '2021', desc: 'Co-inventor of patent for novel distributed caching architecture' }
+                    ],
+                    skills: ['React', 'Node.js', 'Python', 'TypeScript', 'AWS', 'Docker', 'Kubernetes', 'PostgreSQL', 'MongoDB', 'GraphQL', 'CI/CD', 'System Design']
+                }
+            },
+            {
+                id: 'data-scientist',
+                category: 'tech',
+                title: 'Data Scientist',
+                icon: 'chart-bar',
+                description: 'Data scientist specializing in machine learning and predictive analytics.',
+                demo: {
+                    name: 'Priya Sharma',
+                    title: 'Senior Data Scientist',
+                    contact: { email: 'priya.sharma@email.com', phone: '(212) 555-0456', location: 'New York, NY' },
+                    summary: 'Data Scientist with 5+ years of experience building machine learning models and deriving actionable insights from complex datasets. Expertise in Python, SQL, and statistical analysis. Delivered predictive models that increased revenue forecasting accuracy by 35% and reduced customer churn by 28%.',
+                    experience: [
+                        { title: 'Senior Data Scientist', company: 'DataInsight Analytics', location: 'New York, NY', date: '2021 — Present', desc: '• Developed customer churn prediction model using XGBoost, reducing churn by 28% and saving $4.5M annually\n• Built real-time recommendation engine serving personalized content to 5M+ users\n• Created automated reporting dashboard using Python and Tableau, saving 20 hours/week of manual work\n• Presented findings to C-level executives and influenced key business decisions' },
+                        { title: 'Data Analyst', company: 'FinTech Solutions', location: 'Boston, MA', date: '2019 — 2021', desc: '• Analyzed transaction data to identify fraud patterns, reducing false positives by 40%\n• Built A/B testing framework used across marketing and product teams\n• Created SQL queries and Python scripts for data extraction and transformation\n• Collaborated with engineering to improve data pipeline efficiency' }
+                    ],
+                    education: [
+                        { degree: 'M.S. Data Science', school: 'Columbia University', location: 'New York, NY', year: '2019' },
+                        { degree: 'B.S. Statistics', school: 'University of Michigan', location: 'Ann Arbor, MI', year: '2017' }
+                    ],
+                    certifications: [
+                        { name: 'AWS Certified Machine Learning', provider: 'Amazon Web Services', date: '2023' },
+                        { name: 'TensorFlow Developer Certificate', provider: 'Google', date: '2022' }
+                    ],
+                    skills: ['Python', 'SQL', 'Machine Learning', 'TensorFlow', 'PyTorch', 'Scikit-learn', 'Pandas', 'Tableau', 'AWS SageMaker', 'A/B Testing', 'Statistical Analysis', 'Data Visualization']
+                }
+            },
+            {
+                id: 'marketing-manager',
+                category: 'marketing',
+                title: 'Marketing Manager',
+                icon: 'bullhorn',
+                description: 'Digital marketing strategist with expertise in growth and brand development.',
+                demo: {
+                    name: 'Jessica Martinez',
+                    title: 'Senior Marketing Manager',
+                    contact: { email: 'jessica.m@email.com', phone: '(310) 555-0789', location: 'Los Angeles, CA' },
+                    summary: 'Strategic Marketing Manager with 7+ years of experience driving brand growth and customer acquisition. Expertise in digital marketing, content strategy, and marketing analytics. Led campaigns that generated $15M+ in pipeline and increased brand awareness by 60%.',
+                    experience: [
+                        { title: 'Senior Marketing Manager', company: 'GrowthBrand Agency', location: 'Los Angeles, CA', date: '2020 — Present', desc: '• Developed and executed multi-channel marketing strategies reaching 2M+ target audience\n• Managed $2.5M annual marketing budget and achieved 145% ROI across campaigns\n• Led rebranding initiative that increased website conversion rate from 2.1% to 4.8%\n• Built and mentored team of 6 marketing specialists and content creators' },
+                        { title: 'Marketing Specialist', company: 'Digital First Media', location: 'San Diego, CA', date: '2017 — 2020', desc: '• Executed SEO strategy that increased organic traffic by 85% year-over-year\n• Managed social media accounts growing following from 10K to 75K across platforms\n• Created email marketing campaigns with 32% average open rate\n• Analyzed campaign performance and presented insights to stakeholders' }
+                    ],
+                    education: [
+                        { degree: 'MBA, Marketing', school: 'UCLA Anderson', location: 'Los Angeles, CA', year: '2017' },
+                        { degree: 'B.A. Communications', school: 'USC', location: 'Los Angeles, CA', year: '2015' }
+                    ],
+                    achievements: [
+                        { title: 'Marketing Campaign of the Year', org: 'American Marketing Association', date: '2023', desc: 'Awarded for innovative multi-channel campaign' }
+                    ],
+                    skills: ['Digital Marketing', 'Content Strategy', 'SEO/SEM', 'Social Media Marketing', 'Email Marketing', 'Google Analytics', 'HubSpot', 'Marketing Automation', 'Brand Management', 'Team Leadership', 'Budget Management']
+                }
+            },
+            {
+                id: 'product-manager',
+                category: 'business',
+                title: 'Product Manager',
+                icon: 'cubes',
+                description: 'Technical product manager with experience in SaaS and B2B products.',
+                demo: {
+                    name: 'David Kim',
+                    title: 'Senior Product Manager',
+                    contact: { email: 'david.kim@email.com', phone: '(206) 555-0321', location: 'Seattle, WA' },
+                    summary: 'Product Manager with 6+ years of experience in B2B SaaS products. Strong background in user research, product strategy, and cross-functional leadership. Launched products that generated $25M+ in new revenue and achieved 90%+ customer satisfaction scores.',
+                    experience: [
+                        { title: 'Senior Product Manager', company: 'CloudSphere Technologies', location: 'Seattle, WA', date: '2021 — Present', desc: '• Led product strategy and roadmap for enterprise SaaS platform with 500+ customers\n• Conducted user research with 50+ enterprise clients to identify pain points and opportunities\n• Collaborated with engineering, design, and sales to launch 4 major features in 18 months\n• Defined and tracked KPIs resulting in 35% increase in user engagement and 25% reduction in churn' },
+                        { title: 'Associate Product Manager', company: 'StartupVentures Inc', location: 'Portland, OR', date: '2018 — 2021', desc: '• Managed product lifecycle from ideation to launch for B2B analytics tool\n• Created product requirements documents and user stories for engineering team\n• Analyzed user behavior data to prioritize feature development\n• Facilitated Agile ceremonies and maintained product backlog' }
+                    ],
+                    education: [
+                        { degree: 'MBA', school: 'University of Washington', location: 'Seattle, WA', year: '2018' },
+                        { degree: 'B.S. Information Systems', school: 'Carnegie Mellon', location: 'Pittsburgh, PA', year: '2015' }
+                    ],
+                    certifications: [
+                        { name: 'Certified Scrum Product Owner', provider: 'Scrum Alliance', date: '2022' },
+                        { name: 'Pragmatic Marketing Certified', provider: 'Pragmatic Institute', date: '2020' }
+                    ],
+                    skills: ['Product Strategy', 'User Research', 'Agile/Scrum', 'Roadmap Planning', 'Data Analysis', 'A/B Testing', 'JIRA', 'Figma', 'SQL', 'Stakeholder Management', 'Go-to-Market Strategy']
+                }
+            },
+            {
+                id: 'ux-designer',
+                category: 'creative',
+                title: 'UX/UI Designer',
+                icon: 'paint-brush',
+                description: 'User experience designer creating intuitive and beautiful digital products.',
+                demo: {
+                    name: 'Sophia Rodriguez',
+                    title: 'Senior UX/UI Designer',
+                    contact: { email: 'sophia.r@email.com', phone: '(512) 555-0852', location: 'Austin, TX' },
+                    summary: 'UX/UI Designer with 5+ years of experience creating user-centered designs for web and mobile applications. Skilled in user research, wireframing, prototyping, and design systems. Designs have improved conversion rates by 40% and user satisfaction scores to 95%.',
+                    experience: [
+                        { title: 'Senior UX/UI Designer', company: 'Creative Digital Agency', location: 'Austin, TX', date: '2021 — Present', desc: '• Led end-to-end design process for 10+ client projects across e-commerce and SaaS\n• Conducted user interviews and usability testing with 100+ participants\n• Created design system used across 5 products, reducing design time by 50%\n• Mentored junior designers and established design critique culture' },
+                        { title: 'UI Designer', company: 'AppWorks Studio', location: 'Denver, CO', date: '2019 — 2021', desc: '• Designed mobile app interfaces for iOS and Android platforms\n• Created high-fidelity prototypes and design specifications for development\n• Collaborated with product managers to define user flows and features\n• Designed marketing materials and brand assets' }
+                    ],
+                    education: [
+                        { degree: 'B.F.A. Graphic Design', school: 'Rhode Island School of Design', location: 'Providence, RI', year: '2019' }
+                    ],
+                    portfolio: [
+                        { name: 'E-commerce Redesign', desc: 'Complete redesign resulting in 40% conversion increase' },
+                        { name: 'FinTech Dashboard', desc: 'Analytics dashboard used by 10,000+ financial advisors' }
+                    ],
+                    skills: ['Figma', 'Sketch', 'Adobe XD', 'User Research', 'Wireframing', 'Prototyping', 'Design Systems', 'Usability Testing', 'Information Architecture', 'Interaction Design', 'Visual Design']
+                }
+            },
+            {
+                id: 'registered-nurse',
+                category: 'healthcare',
+                title: 'Registered Nurse',
+                icon: 'heartbeat',
+                description: 'Compassionate RN with critical care and patient advocacy experience.',
+                demo: {
+                    name: 'Jennifer Williams',
+                    title: 'Registered Nurse, BSN',
+                    contact: { email: 'j.williams@email.com', phone: '(617) 555-0963', location: 'Boston, MA' },
+                    summary: 'Dedicated Registered Nurse with 8+ years of experience in critical care and emergency nursing. BLS, ACLS, and PALS certified. Recognized for exceptional patient care and ability to remain calm under pressure. Strong advocate for patient education and family-centered care.',
+                    experience: [
+                        { title: 'ICU Registered Nurse', company: 'Massachusetts General Hospital', location: 'Boston, MA', date: '2019 — Present', desc: '• Provide direct patient care for critically ill patients in 24-bed ICU\n• Monitor and interpret vital signs, lab results, and cardiac rhythms\n• Collaborate with interdisciplinary team to develop and implement care plans\n• Precept new graduate nurses and nursing students\n• Maintained 98% patient satisfaction score over 4 years' },
+                        { title: 'Emergency Room Nurse', company: 'Boston Medical Center', location: 'Boston, MA', date: '2016 — 2019', desc: '• Triaged and provided care for 50+ patients per shift in Level 1 Trauma Center\n• Responded to medical emergencies including cardiac arrests and trauma codes\n• Administered medications and treatments per physician orders\n• Educated patients and families on discharge instructions and follow-up care' }
+                    ],
+                    education: [
+                        { degree: 'B.S. Nursing (BSN)', school: 'Northeastern University', location: 'Boston, MA', year: '2016' }
+                    ],
+                    licenses: [
+                        { name: 'Registered Nurse (RN)', state: 'Massachusetts', number: 'RN123456' },
+                        { name: 'BLS, ACLS, PALS Certified', provider: 'American Heart Association' }
+                    ],
+                    achievements: [
+                        { title: 'Daisy Award for Extraordinary Nurses', org: 'MGH', date: '2022', desc: 'Recognized for exceptional patient care and compassion' }
+                    ],
+                    skills: ['Critical Care', 'Patient Assessment', 'Medication Administration', 'EHR Systems', 'Ventilator Management', 'IV Therapy', 'Wound Care', 'Patient Education', 'Team Collaboration', 'Crisis Management']
+                }
+            },
+            {
+                id: 'financial-analyst',
+                category: 'business',
+                title: 'Financial Analyst',
+                icon: 'chart-line',
+                description: 'Financial analyst with expertise in modeling, forecasting, and strategic planning.',
+                demo: {
+                    name: 'Robert Thompson',
+                    title: 'Senior Financial Analyst',
+                    contact: { email: 'robert.t@email.com', phone: '(312) 555-0741', location: 'Chicago, IL' },
+                    summary: 'Financial Analyst with 6+ years of experience in financial modeling, forecasting, and strategic analysis. CFA Level II candidate. Expertise in building complex financial models that informed $50M+ in investment decisions. Strong analytical skills with attention to detail.',
+                    experience: [
+                        { title: 'Senior Financial Analyst', company: 'Global Investment Partners', location: 'Chicago, IL', date: '2020 — Present', desc: '• Built and maintained financial models for portfolio companies valued at $500M+\n• Conducted due diligence on 15+ potential acquisitions, resulting in 3 successful deals\n• Prepared monthly financial reports and variance analysis for executive leadership\n• Streamlined reporting processes reducing month-end close time by 3 days' },
+                        { title: 'Financial Analyst', company: 'Corporate Finance Advisors', location: 'Chicago, IL', date: '2018 — 2020', desc: '• Analyzed financial statements and prepared valuation models using DCF and comparable analysis\n• Assisted in preparing pitch books and investment memorandums for clients\n• Monitored portfolio performance and prepared quarterly investor reports\n• Researched market trends and industry developments' }
+                    ],
+                    education: [
+                        { degree: 'B.S. Finance', school: 'University of Illinois', location: 'Urbana-Champaign, IL', year: '2018' }
+                    ],
+                    certifications: [
+                        { name: 'CFA Level II Candidate', provider: 'CFA Institute', date: '2024' },
+                        { name: 'Financial Modeling Certification', provider: 'Corporate Finance Institute', date: '2020' }
+                    ],
+                    skills: ['Financial Modeling', 'Excel', 'Bloomberg Terminal', 'DCF Analysis', 'Financial Statement Analysis', 'Forecasting', 'PowerPoint', 'VBA', 'Data Analysis', 'Valuation']
+                }
+            },
+            {
+                id: 'content-writer',
+                category: 'creative',
+                title: 'Content Writer',
+                icon: 'pen-fancy',
+                description: 'SEO content writer creating engaging articles, blogs, and marketing copy.',
+                demo: {
+                    name: 'Emma Davis',
+                    title: 'Senior Content Writer',
+                    contact: { email: 'emma.davis@email.com', phone: '(503) 555-0628', location: 'Portland, OR' },
+                    summary: 'Content Writer with 5+ years of experience creating compelling, SEO-optimized content for B2B and B2C brands. Published in Forbes, Entrepreneur, and industry publications. Content consistently ranks on first page of Google and drives measurable engagement.',
+                    experience: [
+                        { title: 'Senior Content Writer', company: 'ContentMatter Agency', location: 'Remote', date: '2021 — Present', desc: '• Write long-form blog posts, whitepapers, and case studies for tech and SaaS clients\n• Content generated 250K+ organic monthly page views across client websites\n• Develop content strategies aligned with SEO best practices\n• Collaborate with designers to create visual content including infographics' },
+                        { title: 'Content Writer', company: 'DigitalPulse Media', location: 'Portland, OR', date: '2019 — 2021', desc: '• Created 15+ articles per month covering technology and business trends\n• Optimized existing content resulting in 45% increase in organic traffic\n• Managed editorial calendar and coordinated with freelance writers\n• Grew company blog subscribers from 5K to 25K' }
+                    ],
+                    education: [
+                        { degree: 'B.A. English Literature', school: 'University of Oregon', location: 'Eugene, OR', year: '2018' }
+                    ],
+                    publications: [
+                        { title: 'The Future of Remote Work', publication: 'Forbes', date: '2023' },
+                        { title: 'AI in Content Marketing', publication: 'Content Marketing Institute', date: '2023' }
+                    ],
+                    skills: ['SEO Writing', 'Content Strategy', 'Copywriting', 'Blog Writing', 'Editing', 'WordPress', 'Google Analytics', 'Keyword Research', 'Social Media', 'AP Style']
+                }
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderExamples() {
+            const grid = document.getElementById('examplesGrid');
+            const filtered = currentFilter === 'all' ? resumeExamples : resumeExamples.filter(e => e.category === currentFilter);
+
+            grid.innerHTML = filtered.map(example => `
+                <div class="example-card" onclick='showModal(${JSON.stringify(example).replace(/'/g, "&apos;")})'>
+                    <div class="example-icon"><i class="fas fa-${example.icon}"></i></div>
+                    <h3>${example.title}</h3>
+                    <p>${example.description}</p>
+                    <span class="view-example"><i class="fas fa-eye"></i> View Full Example</span>
+                </div>
+            `).join('');
+        }
+
+        function showModal(example) {
+            document.getElementById('modalTitle').textContent = example.title + ' Resume Example';
+
+            const demo = example.demo;
+            let html = `<div class="resume-demo">`;
+
+            // Header
+            html += `<div class="demo-name">${demo.name}</div>`;
+            html += `<div class="demo-title">${demo.title}</div>`;
+            html += `<div class="demo-contact">`;
+            if (demo.contact.email) html += `<span><i class="fas fa-envelope"></i> ${demo.contact.email}</span>`;
+            if (demo.contact.phone) html += `<span><i class="fas fa-phone"></i> ${demo.contact.phone}</span>`;
+            if (demo.contact.location) html += `<span><i class="fas fa-map-marker-alt"></i> ${demo.contact.location}</span>`;
+            html += `</div>`;
+
+            // Summary
+            if (demo.summary) {
+                html += `<div class="demo-section"><div class="demo-section-title">Professional Summary</div>`;
+                html += `<div class="demo-item-desc">${demo.summary}</div></div>`;
+            }
+
+            // Experience
+            if (demo.experience && demo.experience.length) {
+                html += `<div class="demo-section"><div class="demo-section-title">Work Experience</div>`;
+                demo.experience.forEach(exp => {
+                    html += `<div class="demo-item">`;
+                    html += `<div class="demo-item-header"><span class="demo-item-title">${exp.title}</span><span class="demo-item-date">${exp.date}</span></div>`;
+                    html += `<div class="demo-item-subtitle">${exp.company} | ${exp.location}</div>`;
+                    html += `<div class="demo-item-desc">${exp.desc.replace(/\n/g, '<br>')}</div>`;
+                    html += `</div>`;
+                });
+                html += `</div>`;
+            }
+
+            // Education
+            if (demo.education && demo.education.length) {
+                html += `<div class="demo-section"><div class="demo-section-title">Education</div>`;
+                demo.education.forEach(edu => {
+                    html += `<div class="demo-item">`;
+                    html += `<div class="demo-item-header"><span class="demo-item-title">${edu.degree}</span><span class="demo-item-date">${edu.year}</span></div>`;
+                    html += `<div class="demo-item-subtitle">${edu.school} | ${edu.location}</div>`;
+                    html += `</div>`;
+                });
+                html += `</div>`;
+            }
+
+            // Achievements
+            if (demo.achievements && demo.achievements.length) {
+                html += `<div class="demo-section"><div class="demo-section-title">Achievements & Awards</div>`;
+                demo.achievements.forEach(ach => {
+                    html += `<div class="demo-item">`;
+                    html += `<div class="demo-item-header"><span class="demo-item-title">${ach.title}</span><span class="demo-item-date">${ach.date}</span></div>`;
+                    html += `<div class="demo-item-subtitle">${ach.org}</div>`;
+                    if (ach.desc) html += `<div class="demo-item-desc">${ach.desc}</div>`;
+                    html += `</div>`;
+                });
+                html += `</div>`;
+            }
+
+            // Certifications
+            if (demo.certifications && demo.certifications.length) {
+                html += `<div class="demo-section"><div class="demo-section-title">Certifications</div>`;
+                demo.certifications.forEach(cert => {
+                    html += `<div class="demo-item">`;
+                    html += `<div class="demo-item-header"><span class="demo-item-title">${cert.name}</span><span class="demo-item-date">${cert.date}</span></div>`;
+                    html += `<div class="demo-item-subtitle">${cert.provider}</div>`;
+                    html += `</div>`;
+                });
+                html += `</div>`;
+            }
+
+            // Licenses
+            if (demo.licenses && demo.licenses.length) {
+                html += `<div class="demo-section"><div class="demo-section-title">Licenses</div>`;
+                demo.licenses.forEach(lic => {
+                    html += `<div class="demo-item">`;
+                    html += `<div class="demo-item-header"><span class="demo-item-title">${lic.name}</span></div>`;
+                    html += `<div class="demo-item-subtitle">${lic.state || lic.provider} ${lic.number ? '| ' + lic.number : ''}</div>`;
+                    html += `</div>`;
+                });
+                html += `</div>`;
+            }
+
+            // Skills
+            if (demo.skills && demo.skills.length) {
+                html += `<div class="demo-section"><div class="demo-section-title">Skills</div>`;
+                html += `<div class="demo-skills">`;
+                demo.skills.forEach(skill => {
+                    html += `<span class="demo-skill-tag">${skill}</span>`;
+                });
+                html += `</div></div>`;
+            }
+
+            html += `</div>`;
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('resumeModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('resumeModal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // Event listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderExamples();
+            });
+        });
+
+        document.getElementById('resumeModal').addEventListener('click', function (e) {
+            if (e.target.classList.contains('modal-overlay')) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+            const icon = document.querySelector('.mobile-menu-btn i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Initialize
+        renderExamples();
+    </script>
+</body>
+
+</html>
