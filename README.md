@@ -32,16 +32,16 @@ https://itsadarshpal.github.io/ResumeCraft/
 
 ## 📸 Preview
 <img width="1873" height="902" alt="image" src="https://github.com/user-attachments/assets/41236101-beb9-4706-b95f-b1d3f5108031" />
-
+&nbsp
 
 <img width="1875" height="901" alt="image" src="https://github.com/user-attachments/assets/139fe51e-c8a4-44cf-929f-f217dd20a2f9" />
-
+&nbsp
 
 <img width="1873" height="902" alt="image" src="https://github.com/user-attachments/assets/d65ea8ec-44ca-4014-8801-0bb8813c27b5" />
-
+&nbsp
 
 <img width="1873" height="901" alt="image" src="https://github.com/user-attachments/assets/bcfc88ce-80a9-4700-92f0-c64818e85c97" />
-
+&nbsp
 
 <img width="1876" height="901" alt="image" src="https://github.com/user-attachments/assets/57fbd6e4-1f92-4e5d-aafd-dd76b11ae3f3" />
 
