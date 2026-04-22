@@ -4,7 +4,7 @@ ResumeCraft is a modern ATS-friendly resume builder designed to help users creat
 
 ## 🚀 Live Demo
 
-https://itsadarshpal.github.io/ResumeCraft/
+[Visit Website](https://itsadarshpal.github.io/ResumeCraft/)
 
 ## ✨ Features
 
